@@ -1,0 +1,30 @@
+{
+    "sam": {
+        "email": "bairagisambuddha@gmail.com",
+        "password": "scrypt:32768:8:1$HPkQawQKwI4FWkCo$7569fa0afd2628bdee3063d91daa50a8e242873734c8889341642ac3fea126d1a53fe2f57c7064f54bdd606ce7ea34ef66564d8cbe4b435c4eeb49742d64ee18"
+    },
+    "sam2": {
+        "email": "bairagisambuddha@gmail.com",
+        "password": "scrypt:32768:8:1$Y3lOCJymRsGmaEXZ$4ea69833170e15b674d363951f01ffb70810c77b026502475e167daf94b30aec00f5a42e84633ce4b8fd89ff4c2ade26cbe1f6535fd9fa257710ea58587994ec"
+    },
+    "sid": {
+        "email": "bairagimoumita09@gmail.com",
+        "password": "scrypt:32768:8:1$93tJyXCQgGoPln4n$7bbdc96a06ce214d3b5f0dad45fa9f08a3efe3b413a5677d5cb968df185254270a9c6f6a08ec7474c21e5311ce25a21ca00545fd5b05867a8fa77db63f476a23"
+    },
+    "sid2222": {
+        "email": "leowq86948@minitts.net",
+        "password": "scrypt:32768:8:1$MmeYlsmOrtCCYpbB$7fb4d01cc6a82e92e7b354aa44dc3f69d39b4d6aaaf455c882c8b8dda69f135e07ebe2610acf69295d4ae5fa23d6899407d64472ec9579235b9a7e607d0ac487"
+    },
+    "siddsam": {
+        "email": "etoze83425@minitts.net",
+        "password": "scrypt:32768:8:1$f8nKO6nWdrRUjYAl$b9aac2a27af2f3a5c5e105d4a7d893f9956a234488c910dcb8f11a722e271abfd76aa7fa5c03dca2da8f6bbe1ac9393070aca46323ec45889ca88a1520d17a92"
+    },
+    "samsamsidsid": {
+        "email": "srzys90973@minitts.net",
+        "password": "scrypt:32768:8:1$MQNY0OtPFvrklWBL$620a6bbf610ef4c631950361493c1442ab5a8cb4dbea7ef6d5d7b69f21571883653a6f2dbf6faee2c055b7ac0cf453a4876b2f0613d76c97fe613ecfdbb7c9da"
+    },
+    "bob": {
+        "email": "gmunk98927@minitts.net",
+        "password": "scrypt:32768:8:1$YixnhCqCrqDdkm9b$f4b83f71ac07f74a339e4456ee58d09b4eb79b7fe185c52c5830baba36116f8dc7db5b88d8313895aeaac5fc85a9a0b1eb00de0b9189f61401372fbdaa6d1545"
+    }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup | QR Link App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-body">
+
+<div class="bg-orb orb-one"></div>
+<div class="bg-orb orb-two"></div>
+
+<div class="auth-wrapper">
+    <div class="auth-card fade-in">
+        <div class="logo-circle">✨</div>
+
+        <h1>Create Account</h1>
+        <p>Signup to start converting QR codes and links</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="message">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/signup">
+            <input type="text" name="username" placeholder="Choose username" required>
+            <input type="email" name="email" placeholder="Email address" required>
+            <input type="password" name="password" placeholder="Create password" required>
+
+            <button type="submit">Signup</button>
+        </form>
+
+        <div class="auth-links single">
+            <a href="/login">Already have an account? Login</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

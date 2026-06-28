@@ -1,5 +1,6 @@
-Flask
+flask
 qrcode
-Pillow
+pillow
 opencv-python
-numpy
+pyzbar
+werkzeug

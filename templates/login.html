@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | QR Link App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-body">
+
+<div class="bg-orb orb-one"></div>
+<div class="bg-orb orb-two"></div>
+
+<div class="auth-wrapper">
+    <div class="auth-card fade-in">
+        <div class="logo-circle">🔗</div>
+
+        <h1>Welcome Back</h1>
+        <p>Login to continue using QR ↔ Link Converter</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="message">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="auth-links">
+            <a href="/forgot-password">Forgot password?</a>
+            <a href="/signup">Create account</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

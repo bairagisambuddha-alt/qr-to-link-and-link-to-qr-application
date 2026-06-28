@@ -1,251 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <title>QRFlow Studio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <title>QR ↔ Link Converter</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body class="app-body">
 
-<div class="background">
-  <div class="orb orb-one"></div>
-  <div class="orb orb-two"></div>
-  <div class="orb orb-three"></div>
-</div>
-
-<main class="app-shell">
-  <section class="hero">
-    <span class="badge">Smart QR Utility</span>
-    <h1>QRFlow Studio</h1>
-    <p>
-      Generate beautiful QR codes from links or decode QR images instantly
-      inside one polished workflow.
-    </p>
-  </section>
-
-  <section class="glass-card">
-
-    <div class="tab-switcher">
-      <button
-        type="button"
-        class="tab-btn {% if active_tab == 'link-to-qr' %}active{% endif %}"
-        onclick="switchTab(event, 'link-to-qr')">
-
-        <span class="tab-icon">🔗</span>
-        <span class="tab-label">Link to QR</span>
-      </button>
-
-      <button
-        type="button"
-        class="tab-btn {% if active_tab == 'qr-to-link' %}active{% endif %}"
-        onclick="switchTab(event, 'qr-to-link')">
-
-        <span class="tab-icon">📷</span>
-        <span class="tab-label">QR to Link</span>
-      </button>
+<nav class="navbar">
+    <div>
+        <h2>QR ↔ Link Converter</h2>
+        <p>Logged in as {{ username }}</p>
     </div>
 
-    {% if error %}
-      <div class="alert">{{ error }}</div>
-    {% endif %}
+    <a href="/logout" class="logout-btn">Logout</a>
+</nav>
 
-    <div class="tab-panels">
+<section class="hero">
+    <h1>Fast. Clean. Simple.</h1>
+    <p>Your all-in-one QR and link conversion workspace.</p>
+</section>
 
-      <!-- Link to QR Tab -->
-      <div id="link-to-qr" class="tab-panel {% if active_tab == 'link-to-qr' %}active{% endif %}">
-        <div class="panel-header">
-          <h2>Create QR Code</h2>
-          <p>Paste a website link and generate a clean QR code.</p>
-        </div>
+<div class="main-container">
 
-        <form method="POST" class="form-card">
-          <label>Website Link</label>
+    <div class="tool-card slide-up">
+        <div class="tool-icon">🌐</div>
+        <h2>Link to QR</h2>
+        <p class="tool-text">Paste any URL and instantly generate a downloadable QR code.</p>
 
-          <div class="input-wrap">
-            <span>https://</span>
-            <input
-              type="url"
-              name="link"
-              placeholder="example.com"
-              required
-            />
-          </div>
-
-          <button type="submit" name="generate_qr" class="primary-btn">
-            Generate QR Code
-          </button>
+        <form method="POST" action="/app">
+            <input type="hidden" name="action" value="link_to_qr">
+            <input type="url" name="link" placeholder="https://example.com" required>
+            <button type="submit">Generate QR</button>
         </form>
 
         {% if qr_image %}
-          <div class="result-card">
-            <h3>Your QR is ready</h3>
-
-            <img
-              src="data:image/png;base64,{{ qr_image }}"
-              class="qr-preview"
-              alt="Generated QR Code"
-            />
-
-            <a
-              class="secondary-btn"
-              href="data:image/png;base64,{{ qr_image }}"
-              download="qr-code.png">
-              ⬇ Download QR Code
-            </a>
-          </div>
-        {% endif %}
-      </div>
-
-      <!-- QR to Link Tab -->
-      <div id="qr-to-link" class="tab-panel {% if active_tab == 'qr-to-link' %}active{% endif %}">
-        <div class="panel-header">
-          <h2>Decode QR Image</h2>
-          <p>Drag and drop a QR image or browse from your device.</p>
-        </div>
-
-        <form
-          method="POST"
-          enctype="multipart/form-data"
-          class="form-card"
-          id="qrUploadForm">
-
-          <label>Upload QR Image</label>
-
-          <label class="upload-box" id="dropArea">
-            <input
-              type="file"
-              name="qr_file"
-              id="qrFileInput"
-              accept="image/png, image/jpeg, image/jpg, image/webp"
-              required
-            />
-
-            <span class="upload-icon" id="uploadIcon">☁️</span>
-
-            <strong id="uploadTitle">
-              Drop QR image here
-            </strong>
-
-            <small id="uploadText">
-              or click to browse PNG, JPG, JPEG or WEBP
-            </small>
-
-            <div class="file-preview" id="filePreview">
-              <img id="previewImage" alt="QR Preview" />
-              <p id="fileName"></p>
+            <div class="result">
+                <img src="/static/generated/{{ qr_image }}" class="qr-img">
+                <a href="/static/generated/{{ qr_image }}" download class="download-btn">Download QR</a>
             </div>
-          </label>
+        {% endif %}
+    </div>
 
-          <button type="submit" name="scan_qr" class="primary-btn">
-            Extract Link
-          </button>
+    <div class="tool-card slide-up delay">
+        <div class="tool-icon">📷</div>
+        <h2>QR to Link</h2>
+        <p class="tool-text">Upload a QR image and extract the link inside it.</p>
+
+        <form method="POST" action="/app" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="qr_to_link">
+            <input type="file" name="qr_file" accept="image/*" required>
+            <button type="submit">Extract Link</button>
         </form>
 
-        {% if extracted_link %}
-          <div class="result-card">
-            <h3>Extracted Link</h3>
-
-            <a
-              href="{{ extracted_link }}"
-              target="_blank"
-              class="extracted-link">
-              {{ extracted_link }}
-            </a>
-          </div>
+        {% if decoded_link %}
+            <div class="result">
+                <p>{{ decoded_link }}</p>
+            </div>
         {% endif %}
-      </div>
-
     </div>
-  </section>
-</main>
 
-<script>
-  function switchTab(event, tabId) {
-    const buttons = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".tab-panel");
-
-    buttons.forEach(btn => btn.classList.remove("active"));
-    panels.forEach(panel => panel.classList.remove("active"));
-
-    event.currentTarget.classList.add("active");
-
-    setTimeout(() => {
-      document.getElementById(tabId).classList.add("active");
-    }, 120);
-  }
-
-  const dropArea = document.getElementById("dropArea");
-  const qrFileInput = document.getElementById("qrFileInput");
-  const filePreview = document.getElementById("filePreview");
-  const previewImage = document.getElementById("previewImage");
-  const fileName = document.getElementById("fileName");
-  const uploadIcon = document.getElementById("uploadIcon");
-  const uploadTitle = document.getElementById("uploadTitle");
-  const uploadText = document.getElementById("uploadText");
-
-  ["dragenter", "dragover"].forEach(eventName => {
-    dropArea.addEventListener(eventName, event => {
-      event.preventDefault();
-      event.stopPropagation();
-      dropArea.classList.add("drag-over");
-    });
-  });
-
-  ["dragleave", "drop"].forEach(eventName => {
-    dropArea.addEventListener(eventName, event => {
-      event.preventDefault();
-      event.stopPropagation();
-      dropArea.classList.remove("drag-over");
-    });
-  });
-
-  dropArea.addEventListener("drop", event => {
-    const files = event.dataTransfer.files;
-
-    if (files.length > 0) {
-      qrFileInput.files = files;
-      showFilePreview(files[0]);
-    }
-  });
-
-  qrFileInput.addEventListener("change", event => {
-    const file = event.target.files[0];
-
-    if (file) {
-      showFilePreview(file);
-    }
-  });
-
-  function showFilePreview(file) {
-    const allowedTypes = [
-      "image/png",
-      "image/jpeg",
-      "image/jpg",
-      "image/webp"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-      alert("Please upload only PNG, JPG, JPEG or WEBP images.");
-      qrFileInput.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function(event) {
-      previewImage.src = event.target.result;
-      fileName.textContent = file.name;
-
-      filePreview.classList.add("show");
-      uploadIcon.textContent = "✅";
-      uploadTitle.textContent = "Image selected";
-      uploadText.textContent = "Click or drag another image to replace it";
-    };
-
-    reader.readAsDataURL(file);
-  }
-</script>
+</div>
 
 </body>
 </html>
